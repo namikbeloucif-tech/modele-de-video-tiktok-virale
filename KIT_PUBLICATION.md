@@ -25,6 +25,18 @@
 
 **À savoir** : la vieille boîte grise se remplit pendant tout l'épisode. Réponds aux premiers commentaires qui la remarquent.
 
+## Série en anglais « In this town » : épisode 1, Gary (prêt)
+**Légende à coller**
+> Gary is a really good listener 🪨 #inthistown #roblox #animation #funny #petrock
+
+**Commentaire à épingler**
+> What would you name your rock? 🪨
+
+**Phrase à répéter dans les réponses** : « Good boy. »
+**Détail caché** : Gary bouge les yeux trois fois quand personne ne le regarde, avant la chute. Réponds « Good boy » à ceux qui le trouvent.
+
+**La recette de cette série** : une règle absurde (« In this town, everybody… except me »), une petite réplique qui revient, tout le monde se moque, un grand concours, le héros gagne, toute la ville l'imite, dernière chute.
+
 ## La recette de chaque épisode
 1. **0-3 s** : « Dans mon immeuble, [règle absurde]. »
 2. **3-20 s** : 3 exemples rapides et drôles, dont un qui dérape.
