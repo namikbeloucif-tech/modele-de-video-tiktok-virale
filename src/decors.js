@@ -1,4 +1,4 @@
-import {T,M,E,box,cyl,ball,tex,TM,plane,grp,glow,tiles,rep,brick,label,ecran,rng,cl,lerp,baguette} from './monde.js';
+import {T,M,E,box,cyl,ball,tex,TM,plane,grp,glow,tiles,rep,brick,label,ecran,rng,cl,lerp,baguette,murVivant} from './monde.js';
 const or=M('#d9a53f',{metalness:.45,roughness:.35}),wood='#7b4425';
 export const wallpaper=(a,b,c)=>tex(256,256,g=>{g.fillStyle=a;g.fillRect(0,0,256,256);g.fillStyle=b;for(let i=0;i<4;i++)g.fillRect(i*64,0,32,256);g.fillStyle=c;for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.beginPath();g.arc(i*64+48,j*64+(i%2)*32+16,6,0,7);g.fill()}});
 const lampe=(x,y,z)=>grp(box(.1,.3,.08,or,x,y,z),ball(.13,E('#ffe2a0',1.4),x,y+.2,z+.1),glow('#ffc866',1.5,x,y+.2,z+.3,.5));
@@ -61,3 +61,15 @@ export function ciel(){const g=grp(),r=rng(9);const m=M('#ffffff',{roughness:1,e
  const pa=grp(cyl(.03,.03,2.3,'#ffffff',0,1.1,0));const cone=new T.Mesh(new T.ConeGeometry(1,.5,10),M('#3fb6c9',{flatShading:true}));cone.position.y=2.35;cone.castShadow=true;pa.add(cone);pa.position.set(1.75,0,-.5);g.add(pa);
  const cab=grp(box(1.9,2.7,.1,'#8e2230',0,1.35,-.75),box(.1,2.7,1.5,'#c23348',-.95,1.35,0),box(.1,2.7,1.5,'#c23348',.95,1.35,0),box(2.1,.15,1.7,or,0,2.75,0),box(2.1,.15,1.7,or,0,0,0),glow('#ffb84a',3.4,0,-.4,.4,.8));const e=ecran(1.3,.65);e.position.set(0,3.2,.5);cab.add(e);g.add(cab);
  return{g,co,cab,e,far}}
+
+export function couloir(o){const g=grp();g.add(plane(10,6,TM(rep(wallpaper(...o.wall),6,3.6)),0,3,0));const f=plane(10,9,TM(rep(tiles('#e8d6b8','#8a5b3a'),5,4.5),{roughness:.35}),0,0,4.4);f.rotation.x=-Math.PI/2;g.add(f,box(10,.5,.08,wood,0,.25,.03,.02),box(10,.06,.12,or,0,.52,.05,.02),box(10,.2,.28,'#f3e6cc',0,4.2,.1,.05));
+ const tp=plane(1.9,7,M('#a52f45',{roughness:.95}),0,.01,3.6);tp.rotation.x=-Math.PI/2;g.add(tp);const pt={};
+ for(const[x,n]of o.portes){const d=grp(box(1,2.15,.08,'#2f8f8a',.5,1.08,0,.02),box(.66,.7,.04,'#3aa39d',.5,1.55,.04,.03),box(.66,.8,.04,'#3aa39d',.5,.62,.04,.03),ball(.06,or,.88,1.05,.09));d.add(plane(n.length>2?.5:.24,.2,TM(label(n,{w:n.length>2?400:200,h:160,size:n.length>2?90:120,bg:'#d9a53f'})),.5,1.98,.07));d.position.set(x-.5,0,.07);g.add(plane(1,2.15,E('#ffcf8a',.75),x,1.08,.01),box(.12,2.3,.18,or,x-.57,1.15,.05,.03),box(.12,2.3,.18,or,x+.57,1.15,.05,.03),box(1.26,.14,.2,or,x,2.28,.05,.03),d);pt[n]=d}
+ const m=murVivant(o.wall[0]);m.position.set(o.face,o.portes.length>1?2.42:2.05,.02);g.add(m);for(const x of o.lampes||[o.face-1.05])g.add(lampe(x,2.75,.08));
+ const h=ecran(.62,.31);h.position.set(o.portes.length>1?0:1.02,o.portes.length>1?3.72:2.72,.1);g.add(h);
+ return{g,m,pt,h}}
+export function douche(){const g=grp();g.add(plane(7,6,TM(rep(tiles('#8fd3e0','#7cc6d6',2,'#e9fbff'),7,6),{roughness:.25}),0,3,-1));const f=plane(7,6,TM(rep(tiles('#ffffff','#5aa9bd'),5,4)),0,0,1.5);f.rotation.x=-Math.PI/2;g.add(f);
+ g.add(box(2.5,.95,1.3,M('#ffffff',{roughness:.2}),0,.52,.1,.2),box(2.62,.12,1.42,M('#ffffff',{roughness:.2}),0,.98,.1,.06));for(const x of[-.95,.95])g.add(ball(.13,or,x,.08,.65));
+ const p=cyl(.04,.04,2.4,or,.95,2.1,-.9);const b=cyl(.04,.04,.75,or,.62,3.28,-.6);b.rotation.set(Math.PI/2,0,.75);g.add(p,b,cyl(.3,.12,.16,or,.36,3.18,-.3));
+ const r=rng(12),mo=grp(),mm=M('#ffffff',{roughness:.9,emissive:'#cfeeff',emissiveIntensity:.25});for(let i=0;i<46;i++)mo.add(ball(.11+r()*.14,mm,(r()-.5)*2,1.02+r()*.22,.05+(r()-.35)*.75));g.add(mo);
+ const c=grp();for(let i=0;i<6;i++)c.add(cyl(.1,.12,2.9,i%2?'#ffd53d':'#ff8a5c',-1.28+i*.1-.15,1.9,.55+(i%2)*.06,12));g.add(c);return{g,mo}}

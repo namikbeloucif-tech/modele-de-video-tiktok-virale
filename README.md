@@ -1,26 +1,31 @@
 # modele-de-video-tiktok-virale
 
 Série d'histoires animées en 3D pour TikTok : « Dans mon immeuble ».
-Épisode 1 : *L'ascenseur à secrets* (1 min 17, 1080×1920).
+- Épisode 1 : *L'ascenseur à secrets* (1 min 17)
+- Épisode 2 : *Les murs qui répètent tout* (1 min 14)
+- Épisode 3 : *La boîte aux lettres* (scénario écrit, à mettre en scène)
 
 ## Utiliser
 Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
 
 ```bash
 ./installer.sh    # une seule fois
-./fabriquer.sh    # crée out/video.mp4
+./fabriquer.sh ep02    # crée out/ep02/video.mp4
+./fabriquer.sh ep02 --garder-voix    # sans refaire la narration
 ```
 
-Aperçu rapide, une image par plan : `cd src && node rendu.js planche auto ../out/apercu`
+Aperçu rapide, une image par plan : `cd src && EP=ep02 node rendu.js planche auto ../out/apercu`
 
 ## Fichiers
 - `KIT_PUBLICATION.md` : légende, recette et idées d'épisodes
-- `src/story.json` : texte de la narration (n = narrateur, o = Odette)
-- `src/film.js` : mise en scène plan par plan et sous-titres
-- `src/monde.js` : personnages, et visage de l'ascenseur
+- `src/episodes/epXX/story.json` : texte de la narration
+- `src/episodes/epXX/plans.js` : mise en scène plan par plan
+- `src/episodes/epXX/son.py` : musique et bruitages
+- `src/episodes/epXX/timeline.json` : minutage, recréé par `narration.py`
+- `src/film.js` : moteur commun (lumières, caméra, textes, sous-titres)
+- `src/monde.js` : personnages, visages de l'ascenseur et du mur
 - `src/decors.js` : décors
 - `src/narration.py`, `src/voix.py` : voix et calage des mots
-- `src/son.py` : musique et bruitages
-- `src/timeline.json` : minutage, recréé par `narration.py`
+- `src/sonlib.py` : instruments, bruitages et mixage
 
 Les vidéos, les sons, les modèles de voix et les bibliothèques installées ne sont pas versionnés.

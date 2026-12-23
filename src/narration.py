@@ -1,14 +1,17 @@
 from voix import *
 import re,difflib,unicodedata
-t=tts();r=asr();SR=44100
+EP=sys.argv[1];os.makedirs(f"../out/{EP}",exist_ok=True);t=tts();r=asr();SR=44100
 norm=lambda w:re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFD",w.lower().replace("œ","oe")).encode("ascii","ignore").decode())
 def trim(x):
     e=np.convolve(np.abs(x),np.ones(441)/441,"same");k=np.where(e>.006)[0];return x[max(0,k[0]-900):k[-1]+2600]
+# voix : (locuteur, vitesse, hauteur)
+VOIX={'n':(5,1.17,1),'o':(4,.98,1),'s':(4,1.0,1.13),'m':(5,1.08,.88),'w':(4,.98,.93),'p':(7,.95,.95)}
 out=[];pos=0.0;shots=[];bad=[]
-for id,who,text,gap in json.load(open("story.json")):
+for id,who,text,gap in json.load(open(f"episodes/{EP}/story.json")):
     best=None
     for k in range(3):
-        x,sr=say(t,text,5 if who=="n" else 4,1.17 if who=="n" else .98)
+        sid,vit,haut=VOIX[who];x,sr=say(t,text,sid,vit)
+        if haut!=1:x=np.interp(np.arange(0,len(x),haut),np.arange(len(x)),x).astype(np.float32)
         x=trim(x);x*=.09/np.sqrt((x[np.abs(x)>.01]**2).mean());res=hear(r,np.concatenate([np.zeros(4410,np.float32),x,np.zeros(8820,np.float32)]).astype(np.float32),sr)
         W=[];
         for tok,ts in zip(res.tokens,res.timestamps):
@@ -33,6 +36,6 @@ for id,who,text,gap in json.load(open("story.json")):
         i+=1
     shots.append(dict(id=id,who=who,start=round(pos,3),voice_end=round(pos+d,3),end=round(pos+d+gap,3),words=[[w,round(pos+a,3)] for w,a in zip(ref,T)]))
     out+=[x,np.zeros(int(gap*SR),np.float32)];pos=sum(map(len,out))/SR
-y=np.concatenate(out);sf.write("../out/voix.wav",y,SR);json.dump(shots,open("timeline.json","w"),ensure_ascii=False,indent=0)
+y=np.concatenate(out);sf.write(f"../out/{EP}/voix.wav",y,SR);json.dump(shots,open(f"episodes/{EP}/timeline.json","w"),ensure_ascii=False,indent=0)
 print("durée",pos,"peak",np.abs(y).max());print(*bad,sep="\n")
 for s in shots:print(s["id"],s["start"],s["end"],[a[1] for a in s["words"]][:12])
