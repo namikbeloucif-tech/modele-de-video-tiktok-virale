@@ -3,17 +3,27 @@
 Série d'histoires animées en 3D pour TikTok : « Dans mon immeuble ».
 Épisode 1 : *L'ascenseur à secrets* (1 min 17, 1080×1920).
 
+Deuxième série : « Dans cette ville ».
+Épisode 1 : *Duel de danse* (1 min 07, 1080×1920), dans `src/duel/`.
+
 ## Utiliser
 Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
 
 ```bash
 ./installer.sh    # une seule fois
-./fabriquer.sh    # crée out/video.mp4
+./fabriquer.sh         # crée out/video.mp4 (ascenseur)
+./fabriquer.sh duel    # crée out/duel.mp4 (duel de danse)
 ```
 
 Aperçu rapide, une image par plan : `cd src && node rendu.js planche auto ../out/apercu`
 
-## Fichiers
+## Fichiers de « Duel de danse » (`src/duel/`)
+- `story.json` : tempo, texte, et nombre de temps dansés après chaque phrase
+- `perso.js` : personnages articulés · `danses.js` : danses · `decors.js` : décors
+- `film.js` : mise en scène · `son.py` : musique, bruitages, mixage
+- `planche.sh auto` : aperçu rapide de tous les plans dans `out/planche.jpg`
+
+## Fichiers de l'épisode 1
 - `KIT_PUBLICATION.md` : légende, recette et idées d'épisodes
 - `src/story.json` : texte de la narration (n = narrateur, o = Odette)
 - `src/film.js` : mise en scène plan par plan et sous-titres
