@@ -1,0 +1,22 @@
+import {T,M,E,box,cyl,ball,tex,TM,plane,grp,glow,tiles,rep,label,rng} from '../monde.js';
+import {dalle} from '../duel/decors.js';
+const or=M('#ffc23a',{metalness:.6,roughness:.25});
+const plante=(x,z,s=1)=>{const g=grp(cyl(.26,.19,.45,'#f4f4f8',0,.22,0));for(let i=0;i<9;i++){const l=box(.13,.95,.05,i%2?'#3da35a':'#57c06a',0,.48,0,.05),p=grp(l);p.position.y=.4;p.rotation.set(.38*Math.cos(i*.7),i*.7,.42*Math.sin(i*2));g.add(p)}g.position.set(x,0,z);g.scale.setScalar(s);return g};
+export const ordi=(c='#2fb4e8')=>grp(box(.85,.55,.05,'#26262f',0,.5,0,.03),plane(.77,.47,E(c,.7),0,.5,.03),box(.08,.25,.05,'#8a8a96',0,.15,-.02,.01),box(.4,.04,.25,'#8a8a96',0,.02,0,.01));
+export const bureauTable=(w=2)=>grp(box(w,.1,.95,'#fff',0,.86,0,.04),box(.1,.82,.85,'#e2e4ee',-w/2+.1,.42,0,.03),box(.1,.82,.85,'#e2e4ee',w/2-.1,.42,0,.03),box(w-.2,.55,.05,'#5a7cff',0,.55,.3,.02));
+export function bureau(){const g=grp();g.add(plane(16,6,M('#cfe4ff'),0,3,-3.4),dalle(16,14,TM(rep(tiles('#d9c3a2','#cdb48f',2,'#b89c74'),7,6)),0,3));
+ // baie vitrée + tours
+ const v=tex(1024,512,c=>{const q=c.createLinearGradient(0,0,0,512);q.addColorStop(0,'#4aa4f4');q.addColorStop(1,'#d8f0ff');c.fillStyle=q;c.fillRect(0,0,1024,512);const r=rng(8);for(let i=0;i<26;i++){const x=i*42-10,h=130+r()*300;c.fillStyle=['#5b8fd8','#7aa8e6','#4a7cc6','#93bdf0'][i%4];c.fillRect(x,512-h,40+r()*18,h);c.fillStyle='rgba(255,255,255,.5)';for(let y=512-h+12;y<505;y+=20)for(let k=0;k<3;k++)c.fillRect(x+6+k*13,y,7,10)}});
+ g.add(plane(10,3.6,new T.MeshBasicMaterial({map:v}),0,2.75,-3.36));for(let i=-3;i<4;i++)g.add(box(.09,3.7,.1,'#fff',i*1.66,2.75,-3.3,.01));g.add(box(10.1,.12,.14,'#fff',0,4.6,-3.3,.02),box(10.1,.12,.2,'#fff',0,.92,-3.3,.02),box(16,.3,.1,'#5a7cff',0,.15,-3.34,.02));
+ g.add(plane(3.6,.72,TM(label('SUPER BOÎTE',{w:1024,h:205,size:140,bg:'#5a7cff',fg:'#fff'})),0,4.98,-3.25),plante(-2.3,-2.5,1.3),plante(2.5,-2.6,1.4));
+ const po=grp(box(1.15,.82,.05,'#fff',0,0,0,.02),plane(1.05,.72,TM(label('ICI, ON EST\nUNE FAMILLE',{w:640,h:440,size:86,bg:'#ffe03d',fg:'#22203a'})),0,0,.03));po.position.set(-1.35,3.2,-3.2);g.add(po);
+ for(const x of[-2,2])g.add(box(1.7,.06,.5,E('#ffffff',1),x,5.9,-.6,.02));return{g}}
+export function studio(){const g=grp();g.add(plane(10,6,TM(rep(tex(256,256,c=>{c.fillStyle='#ff9a7a';c.fillRect(0,0,256,256);c.fillStyle='#ff8c6a';c.fillRect(0,0,128,256)}),6,1)),0,3,-1.9),dalle(10,9,TM(rep(tiles('#d29a66','#c88e58',4),3,3)),0,2),box(10,.24,.08,'#fff',0,.12,-1.86,.02));
+ g.add(box(2.7,.5,1.1,'#2f9f97',-.1,.38,-.9,.14),box(2.7,1,.34,'#2f9f97',-.1,.9,-1.3,.14),box(.34,.75,1.1,'#2a8f88',-1.5,.6,-.9,.12),box(.34,.75,1.1,'#2a8f88',1.3,.6,-.9,.12),box(.5,.42,.2,'#ffe03d',-1,.85,-1,.1));
+ const pt=grp(box(1,.06,1,'#c98a4a',0,0,0,.01));const pz=cyl(.4,.4,.05,'#ffd06a',0,.06,0,24);pt.add(pz);for(let i=0;i<6;i++)pt.add(cyl(.07,.07,.02,'#d8262a',Math.cos(i)*.24,.095,Math.sin(i)*.24,12));pt.position.set(1.15,.05,1.1);g.add(pt);
+ const li=[];g.add(box(1.3,.9,.05,'#fff',-1.35,3,-1.86,.02),plane(1.18,.78,TM(label('LOYER\nEN RETARD',{w:600,h:400,size:92,bg:'#fff',fg:'#e6295a'})),-1.35,3,-1.82));
+ g.add(box(1.5,1.5,.05,'#fff',1.1,3.05,-1.86,.02),plane(1.32,1.32,E('#8fd4ff',.7),1.1,3.05,-1.82),box(.06,1.32,.05,'#fff',1.1,3.05,-1.8,0),box(1.32,.06,.05,'#fff',1.1,3.05,-1.8,0),plante(2,-1.2,1.1));
+ for(let i=0;i<9;i++){const s=box(.26,.1,.2,['#4a86ff','#ff5a7a','#fff','#3ddc84'][i%4],-1.9+i*.21,.06,.6+(i*7%5)*.2,.04);s.rotation.y=i*1.7;g.add(s)}return{g}}
+export const telephone=(c='#bfe8ff')=>grp(box(.17,.32,.03,'#1c1c26',0,0,0,.025),plane(.145,.28,E(c,.9),0,0,.017),box(.05,.05,.01,'#555',-.04,.11,-.018,.01));
+export const pupitre=()=>grp(box(1.15,.16,.6,'#8a4a2a',0,1.02,0,.05),box(.9,.95,.42,'#a5613a',0,.5,0,.05),plane(.8,.5,TM(label('VOTEZ\nGÉRARD',{w:512,h:320,size:110,bg:'#2058e0',fg:'#fff'})),0,.36,.22),cyl(.02,.02,.35,'#222',.3,1.25,.1),ball(.07,'#222',.3,1.45,.1));
+export const rouleau=()=>{const t=tex(256,2048,g=>{g.fillStyle='#fffdf4';g.fillRect(0,0,256,2048);g.fillStyle='#222';g.font='800 30px Poppins';g.textAlign='center';g.fillText('CONDITIONS',128,46);g.fillText("D'UTILISATION",128,80);g.fillStyle='#8a8a98';const r=rng(3);for(let y=110;y<2040;y+=15)g.fillRect(20,y,150+r()*66,6)});const g=grp(plane(.78,2.5,new T.MeshStandardMaterial({map:t,side:T.DoubleSide,roughness:.9}),0,-1.25,0));t.repeat.set(1,.42);t.offset.set(0,.58);const s=dalle(.78,3.4,new T.MeshStandardMaterial({map:t,roughness:.9}),0,0);s.position.set(0,-2.48,1.7);g.add(s);return g};

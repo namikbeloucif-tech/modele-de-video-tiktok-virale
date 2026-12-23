@@ -45,7 +45,7 @@ export function perso(o){const g=grp(),b=grp();g.add(b);const c=o.canard,bw=o.la
   const e=jambe?(c?grp(box(.36,.07,.44,plast('#ff9a1f'),0,-.05,.12,.03)):grp(box(.3*bw,.17,.44,plast(o.shoes),0,-.02,.06,.07),box(.31*bw,.05,.45,plast(o.semelle||'#fff'),0,-.085,.06,.02))):(c?grp():grp(box(.2,.19,.2,plast(o.skin),0,0,0,.07)));
   (jambe?b:dos).add(a,bb,e);return{a,b:bb,e,s}};
  const jl=mk(-1,1),jr=mk(1,1),bl=mk(-1,0),br=mk(1,0);const f={};let last='';
- const p={g,b,bas,dos,tete,f,o,brow,bonus,jambe:1,sansSourcils:false,seed:o.seed||0,mains:[bl.e,br.e],tenir:[],
+ const p={jambes:[jl,jr],g,b,bas,dos,tete,f,o,brow,bonus,jambe:1,sansSourcils:false,seed:o.seed||0,mains:[bl.e,br.e],tenir:[],
   rest(){g.visible=false;g.position.set(0,0,0);g.rotation.set(0,0,0);g.scale.setScalar(o.scale||1);p.jambe=c?0:1;p.P=POSE();p.sansSourcils=false;p.vole=0;bonus.forEach(q=>q.visible=false);Object.assign(f,{eye:1,gx:0,gy:0,brow:0,mouth:.45,talk:0,wide:0,blush:0,tear:0,wink:0,happy:0,bec:0,haut:0,dents:0})},
   idle(t,k=1){const P=p.P={...POSE(),...p.P};P.h[1]+=(Math.sin(t*4.2+p.seed*9)-1)*.012*k;P.n[2]+=Math.sin(t*2.1+p.seed*5)*.05*k;P.s[1]+=Math.sin(t*1.7+p.seed)*.04*k;if((t+p.seed*3)%2.6<.12&&f.wide<.5)f.eye=.05},
   marche(t,k=1){const P=p.P,a=t*9;P.l=[-.17,Math.max(0,Math.sin(a))*.16*k,Math.cos(a)*.26*k];P.r=[.17,Math.max(0,-Math.sin(a))*.16*k,-Math.cos(a)*.26*k];P.L=[-.5,0,-Math.cos(a)*.3*k];P.R=[.5,0,Math.cos(a)*.3*k];P.h[1]=-.03+Math.abs(Math.sin(a))*.05*k;P.hr[1]=Math.cos(a)*.12*k},

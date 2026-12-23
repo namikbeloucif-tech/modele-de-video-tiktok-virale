@@ -5,6 +5,7 @@ Série d'histoires animées en 3D pour TikTok : « Dans mon immeuble ».
 
 Deuxième série : « Dans cette ville ».
 Épisode 1 : *Duel de danse* (1 min 07, 1080×1920), dans `src/duel/`.
+Épisode 2 : *Le pantalon* (1 min 05, 1080×1920), dans `src/pantalon/`.
 
 ## Utiliser
 Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
@@ -13,6 +14,7 @@ Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
 ./installer.sh    # une seule fois
 ./fabriquer.sh         # crée out/video.mp4 (ascenseur)
 ./fabriquer.sh duel    # crée out/duel.mp4 (duel de danse)
+./fabriquer.sh pantalon    # crée out/pantalon.mp4 (le pantalon)
 ```
 
 Aperçu rapide, une image par plan : `cd src && node rendu.js planche auto ../out/apercu`
@@ -21,9 +23,17 @@ Aperçu rapide, une image par plan : `cd src && node rendu.js planche auto ../ou
 - `story.json` : tempo, texte, et nombre de temps dansés après chaque phrase
 - `perso.js` : personnages articulés · `danses.js` : danses · `decors.js` : décors
 - `film.js` : mise en scène · `son.py` : musique, bruitages, mixage
-- `planche.sh auto` : aperçu rapide de tous les plans dans `out/planche.jpg`
+- `EP=duel src/planche.sh auto` : aperçu rapide de tous les plans dans `out/planche.jpg`
 
-## Fichiers de l'épisode 1
+## Fichiers de « Le pantalon » (`src/pantalon/`)
+- `story.json` : texte et voix · `film.js` : mise en scène · `tenue.js` : pantalons et caleçons
+- `decors.js` : bureau, studio · `son.py` : musique et mixage
+
+## Outils communs (`src/`)
+- `moteur.js` : rendu, textes, sous-titres · `sons.py` : instruments et bruitages
+- `narration_ep.py` : voix et calage des mots
+
+## Fichiers de « Dans mon immeuble »
 - `KIT_PUBLICATION.md` : légende, recette et idées d'épisodes
 - `src/story.json` : texte de la narration (n = narrateur, o = Odette)
 - `src/film.js` : mise en scène plan par plan et sous-titres
