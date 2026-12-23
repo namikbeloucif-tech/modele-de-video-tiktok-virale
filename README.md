@@ -3,7 +3,7 @@
 Série d'histoires animées en 3D pour TikTok : « Dans mon immeuble ».
 - Épisode 1 : *L'ascenseur à secrets* (1 min 17)
 - Épisode 2 : *Les murs qui répètent tout* (1 min 14)
-- Épisode 3 : *La boîte aux lettres* (scénario écrit, à mettre en scène)
+- Épisode 3 : *La boîte aux lettres* (1 min 20)
 
 ## Utiliser
 Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
@@ -22,10 +22,11 @@ Aperçu rapide, une image par plan : `cd src && EP=ep02 node rendu.js planche au
 - `src/episodes/epXX/plans.js` : mise en scène plan par plan
 - `src/episodes/epXX/son.py` : musique et bruitages
 - `src/episodes/epXX/timeline.json` : minutage, recréé par `narration.py`
+  (un 5e champ facultatif dans `story.json` donne une écriture phonétique à la voix, sans changer le sous-titre)
 - `src/film.js` : moteur commun (lumières, caméra, textes, sous-titres)
 - `src/monde.js` : personnages, visages de l'ascenseur et du mur
 - `src/decors.js` : décors
-- `src/narration.py`, `src/voix.py` : voix et calage des mots
+- `src/narration.py`, `src/voix.py` : voix, calage des mots et double contrôle de prononciation (`PRISES=10` essais par phrase)
 - `src/sonlib.py` : instruments, bruitages et mixage
 
 Les vidéos, les sons, les modèles de voix et les bibliothèques installées ne sont pas versionnés.

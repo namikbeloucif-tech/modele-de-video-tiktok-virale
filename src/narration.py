@@ -1,16 +1,18 @@
 from voix import *
 import re,difflib,unicodedata
-EP=sys.argv[1];os.makedirs(f"../out/{EP}",exist_ok=True);t=tts();r=asr();SR=44100
+EP=sys.argv[1];os.makedirs(f"../out/{EP}",exist_ok=True);t=tts();r=asr();r2=asr2();SR=44100
 norm=lambda w:re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFD",w.lower().replace("œ","oe")).encode("ascii","ignore").decode())
 def trim(x):
     e=np.convolve(np.abs(x),np.ones(441)/441,"same");k=np.where(e>.006)[0];return x[max(0,k[0]-900):k[-1]+2600]
 # voix : (locuteur, vitesse, hauteur)
 VOIX={'n':(5,1.17,1),'o':(4,.98,1),'s':(4,1.0,1.13),'m':(5,1.08,.88),'w':(4,.98,.93),'p':(7,.95,.95)}
 out=[];pos=0.0;shots=[];bad=[]
-for id,who,text,gap in json.load(open(f"episodes/{EP}/story.json")):
+PRISES=int(os.environ.get('PRISES',10))
+for id,who,text,gap,*alt in json.load(open(f"episodes/{EP}/story.json")):
     best=None
-    for k in range(3):
-        sid,vit,haut=VOIX[who];x,sr=say(t,text,sid,vit)
+    dire=alt[0] if alt else text;cible=phon(text)
+    for k in range(PRISES):
+        sid,vit,haut=VOIX[who];x,sr=say(t,dire,sid,vit)
         if haut!=1:x=np.interp(np.arange(0,len(x),haut),np.arange(len(x)),x).astype(np.float32)
         x=trim(x);x*=.09/np.sqrt((x[np.abs(x)>.01]**2).mean());res=hear(r,np.concatenate([np.zeros(4410,np.float32),x,np.zeros(8820,np.float32)]).astype(np.float32),sr)
         W=[];
@@ -19,10 +21,14 @@ for id,who,text,gap in json.load(open(f"episodes/{EP}/story.json")):
             else: W[-1][0]+=tok
         ref=text.split();ref=[w for w in ref if norm(w)]
         sm=difflib.SequenceMatcher(None,[norm(w) for w in ref],[norm(w[0]) for w in W],autojunk=False)
-        if best is None or sm.ratio()>best[0]: best=(sm.ratio(),x,W,ref,sm.get_matching_blocks(),res.text)
-        if sm.ratio()>.97: break
+        # note = accord des sons entre le texte voulu et ce que chaque système entend
+        note=lambda h:difflib.SequenceMatcher(None,cible,phon(h),autojunk=False).ratio()
+        q1=note(res.text);h2=hear(r2,np.concatenate([np.zeros(8820,np.float32),x,np.zeros(22050,np.float32)]).astype(np.float32),sr).text if q1>.9 or k==PRISES-1 else "";q2=note(h2) if h2 else 0
+        q=min(q1,q2)+.1*(q1+q2)/2
+        if best is None or q>best[0]: best=(q,x,W,ref,sm.get_matching_blocks(),f"{q1:.2f} {res.text} | {q2:.2f} {h2} | prise {k+1}")
+        if q1>.985 and q2>.985: break
     q,x,W,ref,mb,heard=best; d=len(x)/SR
-    if q<.97: bad.append((id,round(q,2),heard))
+    if q<1.083: bad.append((id,round(q,2),heard))
     T=[None]*len(ref)
     for a,b,n in mb:
         for j in range(n): T[a+j]=max(0,W[b+j][1])
