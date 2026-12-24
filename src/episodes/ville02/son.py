@@ -12,8 +12,8 @@ put(mus,pad((33,40,45),s("tomvol")-s("monstre"))*.17,s("monstre"));groove(s("tom
 for i,n in enumerate((72,76,79,84)):put(mus,marimba(n),s("encore")+.05+i*.09,.18)
 groove(s("pile"),s("pleure"),1.1,1.1,C1,0,AR)
 TH=[72,71,67,64,65,67]
-for i in range(int((e("pleure")-s("pleure"))/.3)):put(mus,piano(TH[i%6]),s("pleure")+i*.3,.13)
-put(mus,pad((48,55,60),e("pleure")-s("pleure"))*.1,s("pleure"));groove(w("gagne",4),s("secret"),1,1,HE,0,AR);groove(s("sel"),s("matin"),.8,.9,C1,0,AR)
+for i in range(int(((v("pleure")+.3)-s("pleure"))/.3)):put(mus,piano(TH[i%6]),s("pleure")+i*.3,.13)
+put(mus,pad((48,55,60),(v("pleure")+.3)-s("pleure"))*.1,s("pleure"));groove(w("gagne",4),s("secret"),1,1,HE,0,AR);groove(s("sel"),s("matin"),.8,.9,C1,0,AR)
 put(mus,pad((48,55,60),s("foule")-s("matin"))*.1,s("matin"))
 for i,n in enumerate((72,67,64,67,72)):put(mus,piano(n),s("matin")+.2+i*.55,.08)
 groove(s("copie"),w("poste",8)-.1,1,1,C1,0,AR);groove(v("poste"),s("nuit"),1.3,1.2,HE,0,AR);groove(s("nuit"),w("nuit",4),.6,.6,C1,0,AR)

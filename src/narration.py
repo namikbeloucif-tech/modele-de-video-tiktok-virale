@@ -7,9 +7,16 @@ def trim(x):
 # voix : (locuteur, vitesse, hauteur)
 VOIX={'n':(5,1.17,1),'o':(4,.98,1),'s':(4,1.0,1.13),'m':(5,1.08,.88),'w':(4,.98,.93),'p':(7,.95,.95),'d':(9,1.0,1),'c':(8,1.08,1.12),'l':(1,1.1,1),'h':(5,1.05,1),'t':(8,1.08,1.05),'j':(7,1.1,1.04),'u':(1,1.05,1.06),'q':(1,1.08,1),'x':(9,1.0,.76)}
 VOIX.update({'h':(5,1.05,1.0),'t':(8,1.08,1.05),'j':(7,1.12,1.04),'u':(1,1.05,1.06),'g':(9,.9,.8)} if LG=='en' else {})
+GARDE=[z for z in os.environ.get("SEULEMENT","").split(",") if z];ANC={}
+if GARDE:
+    ANC={l["id"]:l for l in json.load(open(f"episodes/{EP}/timeline.json"))};VX=sf.read(f"../out/{EP}/voix.wav",dtype="float32")[0]
 out=[];pos=0.0;shots=[];bad=[]
 PRISES=int(os.environ.get('PRISES',10))
 for id,who,text,gap,*alt in json.load(open(f"episodes/{EP}/story.json")):
+    if GARDE and id not in GARDE and id in ANC:  # SEULEMENT=a,b : ne refait que ces lignes
+        o=ANC[id];x=VX[int(round(o["start"]*SR)):int(round(o["voice_end"]*SR))];d=len(x)/SR
+        shots.append(dict(id=id,who=who,start=round(pos,3),voice_end=round(pos+d,3),end=round(pos+d+gap,3),words=[[w,round(pos+a-o["start"],3)] for w,a in o["words"]]))
+        out+=[x,np.zeros(int(gap*SR),np.float32)];pos=sum(map(len,out))/SR;continue
     best=None
     dire=alt[0] if alt else text;cible=phon(text)
     for k in range(PRISES):

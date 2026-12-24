@@ -37,6 +37,16 @@
 
 **La recette de cette série** : une règle absurde (« In this town, everybody… except me »), une petite réplique qui revient, tout le monde se moque, un grand concours, le héros gagne, toute la ville l'imite, dernière chute.
 
+## Série « Dans cette ville » : épisode 2, les crêpes (prêt, en français)
+**Légende à coller**
+> Il a zéro pouvoir… mais il fait des crêpes 🥞 #danscetteville #drole #animation #crepes #superheros
+
+**Commentaire à épingler**
+> Tu mets quoi dans ta crêpe ? Le monstre lit les commentaires 👀🥞
+
+**Phrase à répéter dans les réponses** : « Et hop là ! »
+**Suite possible** : la fin appelle un épisode suivant (toute la famille du monstre a faim). Annonce-le si les commentaires le demandent.
+
 ## La recette de chaque épisode
 1. **0-3 s** : « Dans mon immeuble, [règle absurde]. »
 2. **3-20 s** : 3 exemples rapides et drôles, dont un qui dérape.

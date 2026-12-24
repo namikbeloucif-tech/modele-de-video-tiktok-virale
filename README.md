@@ -5,6 +5,7 @@ Série d'histoires animées en 3D pour TikTok : « Dans mon immeuble ».
 - Épisode 2 : *Les murs qui répètent tout* (1 min 14)
 - Épisode 3 : *La boîte aux lettres* (1 min 20)
 - Série anglaise « In this town », épisode 1 : *Gary the rock* (1 min 10, dossier `en01`)
+- Série « Dans cette ville », épisode 2 (en français) : *Les crêpes* (1 min 08, dossier `ville02`)
 
 ## Utiliser
 Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
@@ -33,3 +34,5 @@ Aperçu rapide, une image par plan : `cd src && EP=ep02 node rendu.js planche au
 - `src/sonlib.py` : instruments, bruitages et mixage
 
 Les vidéos, les sons, les modèles de voix et les bibliothèques installées ne sont pas versionnés.
+
+Pour ne refaire que certaines phrases d'un épisode : `cd src && SEULEMENT=id1,id2 ../.venv/bin/python narration.py <EP>`, puis `./fabriquer.sh <EP> --garder-voix`.
