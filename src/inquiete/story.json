@@ -1,0 +1,170 @@
+{
+"bpm": 124,
+"vitesse": 1.05,
+"lignes": [
+[
+"regle",
+"Dans cette ville, tout le monde dit :",
+0.08,
+0
+],
+[
+"t1",
+"T'inquiète, t'inquiète, t'inquiète !",
+0.4,
+0,
+7
+],
+[
+"origine",
+"Tout ça, c'est à cause de ma vidéo.",
+0.2,
+0
+],
+[
+"moi",
+"Pendant que vous dormiez, moi, je révisais.",
+0.15,
+0
+],
+[
+"t2",
+"T'inquiète, t'inquiète, t'inquiète !",
+0.5,
+0
+],
+[
+"vues",
+"Douze millions de vues. En une nuit.",
+0.4,
+0
+],
+[
+"facteur",
+"Depuis, le facteur le dit quand il livre ton colis.",
+0.1,
+0
+],
+[
+"t3",
+"T'inquiète, t'inquiète, t'inquiète !",
+0.6,
+0,
+8
+],
+[
+"coiffeur",
+"Le coiffeur, quand il a raté ta frange.",
+0.15,
+0
+],
+[
+"t4",
+"T'inquiète, t'inquiète, t'inquiète !",
+0.7,
+0,
+6
+],
+[
+"pote",
+"Ton pote, qui a déjà une heure de retard.",
+0.15,
+0
+],
+[
+"t6",
+"T'inquiète, t'inquiète, t'inquiète !",
+0.6,
+0,
+9
+],
+[
+"banque",
+"Ma banquière, elle, ne l'a pas dit.",
+0.9,
+0
+],
+[
+"remix",
+"Il y a même un remix officiel. Et une danse.",
+0.1,
+16
+],
+[
+"copie",
+"Sauf que tout le monde m'a copié.",
+0.2,
+0
+],
+[
+"kevin",
+"Pendant que vous dormiez, moi, je faisais la vaisselle.",
+0.6,
+0,
+9
+],
+[
+"maire",
+"Pendant que vous dormiez, le maire réparait la route.",
+0.5,
+0
+],
+[
+"jamais",
+"Il n'a jamais réparé la route.",
+0.6,
+0
+],
+[
+"mamie",
+"Pendant que vous dormiez, moi, je dormais aussi.",
+0.7,
+0,
+4
+],
+[
+"plus",
+"Elle a fait plus de vues que moi.",
+0.6,
+0
+],
+[
+"semaine",
+"Une semaine après, plus personne ne savait que c'était moi.",
+0.7,
+0
+],
+[
+"refait",
+"Alors, j'ai lancé un nouveau son.",
+0.1,
+0
+],
+[
+"ca",
+"Ça passe, ça passe, ça passe !",
+0.5,
+0
+],
+[
+"lendemain",
+"Le lendemain, Kévin l'avait déjà copié.",
+0.5,
+0
+],
+[
+"crepes",
+"Et pendant que vous filmiez, moi, j'ai fini les crêpes.",
+0.9,
+0,
+4
+],
+[
+"t5",
+"T'inquiète, t'inquiète, t'inquiète !",
+0.6,
+0,
+4
+]
+]
+}

@@ -6,6 +6,8 @@ Série d'histoires animées en 3D pour TikTok : « Dans mon immeuble ».
 Deuxième série : « Dans cette ville ».
 Épisode 1 : *Duel de danse* (1 min 07, 1080×1920), dans `src/duel/`.
 Épisode 2 : *Le pantalon* (1 min 05, 1080×1920), dans `src/pantalon/`.
+Épisode 3 : *La batterie sociale* (1 min 03), dans `src/batterie/`.
+Épisode 4 : *T'inquiète, t'inquiète, t'inquiète* (1 min 05), dans `src/inquiete/`.
 
 ## Utiliser
 Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
@@ -15,6 +17,8 @@ Il faut Node.js, Python 3, ffmpeg et Playwright avec Chromium.
 ./fabriquer.sh         # crée out/video.mp4 (ascenseur)
 ./fabriquer.sh duel    # crée out/duel.mp4 (duel de danse)
 ./fabriquer.sh pantalon    # crée out/pantalon.mp4 (le pantalon)
+./fabriquer.sh batterie    # crée out/batterie.mp4 (la batterie sociale)
+./fabriquer.sh inquiete    # crée out/inquiete.mp4 (t'inquiète)
 ```
 
 Aperçu rapide, une image par plan : `cd src && node rendu.js planche auto ../out/apercu`

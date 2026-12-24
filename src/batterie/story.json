@@ -1,0 +1,148 @@
+{
+"bpm": 120,
+"vitesse": 1.05,
+"lignes": [
+[
+"regle",
+"Dans cette ville, ta batterie sociale s'affiche au-dessus de ta tête.",
+0.15,
+0
+],
+[
+"zero",
+"Et à zéro, tu t'éteins.",
+1.0,
+0
+],
+[
+"vocal",
+"Je t'ai fait un petit vocal de neuf minutes !",
+0.9,
+0,
+8
+],
+[
+"visio",
+"Coucou ! Je t'appelle comme ça, sans raison !",
+0.95,
+0,
+2
+],
+[
+"tonton",
+"Alors, toujours célibataire ?",
+1.0,
+0,
+9
+],
+[
+"tour",
+"On fait un tour de table ? Chacun se présente !",
+1.5,
+0,
+1
+],
+[
+"annule",
+"Par contre, quand quelqu'un annule une soirée.",
+0.15,
+0
+],
+[
+"desolee",
+"Désolée, je peux plus ce soir.",
+1.5,
+0,
+2
+],
+[
+"canard",
+"Et Gérard, le canard, personne ne sait pourquoi.",
+1.2,
+0
+],
+[
+"moi",
+"Moi, c'est Léo. Vendredi, on m'a traîné à une fête, avec douze pour cent de batterie.",
+0.25,
+0
+],
+[
+"viens",
+"Viens, je te présente tout le monde !",
+0.6,
+0,
+7
+],
+[
+"vie",
+"Et sinon, tu fais quoi dans la vie ?",
+0.7,
+0,
+8
+],
+[
+"karaoke",
+"Qui est chaud pour un karaoké ?",
+0.8,
+0,
+7
+],
+[
+"cuisine",
+"À trois pour cent, je me suis caché dans la cuisine.",
+0.3,
+0
+],
+[
+"fille",
+"Et là, il y avait une fille. À deux pour cent.",
+0.7,
+0
+],
+[
+"rien",
+"On s'est assis. On n'a rien dit. C'était magnifique.",
+1.3,
+0
+],
+[
+"monte",
+"Dix pour cent. Quarante. Quatre-vingt-dix.",
+0.4,
+0
+],
+[
+"demain",
+"Demain, tu veux qu'on fasse rien ensemble ?",
+0.6,
+0,
+3
+],
+[
+"cent",
+"Cent pour cent.",
+1.0,
+0
+],
+[
+"surprise",
+"Vous êtes là ! On a ramené tout le monde !",
+1.1,
+0,
+7
+],
+[
+"eteints",
+"On s'est éteints tous les deux.",
+1.5,
+0
+],
+[
+"fin",
+"Et toi, t'es à combien, là ?",
+1.1,
+0
+]
+]
+}
